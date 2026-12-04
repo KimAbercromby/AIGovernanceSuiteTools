@@ -1,6 +1,6 @@
 # AI Governance Suite Tools
 
-Interactive navigation tools for the 52-artefact AI governance suite (version 1.0 draft). Draft for Council review.
+Interactive navigation tools for the 53-artefact AI governance suite (version 1.0 draft). Draft for Council review.
 
 These tools approve nothing. The AI Governance Lead confirms every route and tier, and every decision sits with the delegated decision-maker named in the suite.
 
@@ -9,7 +9,7 @@ These tools approve nothing. The AI Governance Lead confirms every route and tie
 | Page | What it does |
 |---|---|
 | `index.html` | Landing page linking the three tools. |
-| `suite-map.html` | All 52 artefacts and the UC-ID current view, arranged by lifecycle stage with the AI Register as the spine. Select an artefact to see what feeds it and what it triggers, trace a route, or **view as a role** to see what that role does, decides and contributes to. |
+| `suite-map.html` | All 53 artefacts and the UC-ID current view, arranged by lifecycle stage with the AI Register as the spine. Select an artefact to see what feeds it and what it triggers, trace a route, or **view as a role** to see what that role does, decides and contributes to. |
 | `flow-builder.html` | Start from a scenario or any artefact and open the next steps one at a time, with the conditions that decide each one. **Role chips** show who does each step; highlight a role to see where it is involved. |
 | `route-finder.html` | Answer the suite's own screening questions and see only your case's route, by role, with a handover checklist for each stage. |
 | `docs/` | One PDF per artefact, opened from the tools: the full document, or a print view of each real workbook. |
