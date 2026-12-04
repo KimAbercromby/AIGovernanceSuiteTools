@@ -409,13 +409,13 @@ function buildRoute(s,needScreen,full){
   else if(s.proc!=='inhouse'&&s.supplier) as.push(act('SP','Procurement runs the Supplier AI Due-Diligence Questionnaire where a procurement, new contract, licence change or contract variation is needed; the Service Owner obtains supplier answers, architecture and contract facts.','AIG-ASS-08','if a contract is needed'));
   as.push(act('SO','Complete the Model Card for each model.','AIG-ASS-09'));
   as.push(act('GL','Check ATRS reportability (the standard is voluntary for local authorities).','AIG-ASS-10'));
-  as.push(act('GL','Agree the monitoring plan and thresholds'+(s.canAct?', including agentic thresholds,':'')+' before go-live, and record who agreed them (AIG-OPS-01 section 7).','AIG-OPS-02'));
+  as.push(act('GL','Agree the monitoring plan and thresholds'+(s.canAct?', including agentic thresholds,':'')+' before go-live, and record who agreed them (AIG-OPS-01 section 7).','AIG-OPS-01 · AIG-OPS-02'));
   stages.push({t:'Assessments the checklist assigns',note:'You only complete what the Governance Checklist assigns to you. "Proportionate" means evidenced decisions about applicability, not skipping a triggered check.',acts:as,hand:['Each assigned assessment complete or marked N/A with written reasons','Evidence referenced by AIR-ID, not copied','Specialist sign-offs requested']});
 
   const dec=[act('GL','Route the gate to the right forum using the Gate Map and prepare the Decision-Ready Paper.','AIG-DEC-01 · AIG-DEC-02'),
     act('SO','Confirm the case is accurate: purpose, configuration, affected people, human oversight, known limits and residual risks. You cannot self-waive an unresolved specialist issue.','AIG-DEC-02'),
     act('FO',s.effTier?FORUM.find(f=>f[0]===s.effTier)[1]+'.':'The officer or forum with confirmed delegation depends on the confirmed tier (see table). The AI Assurance Board gives assurance and recommendations; it does not decide.','AIG-GOV-06 · AIG-DEC-01'),
-    act('GL','Record the decision, conditions and next gate in the Decision Record and Gate Log. Approval with conditions doesn\'t close those conditions.','AIG-DEC-03 · AIG-DEC-04')];
+    act('GL','Record the decision, conditions and next gate in the Decision Record and Gate Log: give each condition its Gate Log Condition ID, and record who accepted the residual risk. Approval with conditions doesn\'t close those conditions.','AIG-DEC-03 · AIG-DEC-04')];
   const ic=condTier(s,'Critical'); if(ic!==null) dec.splice(2,0,act('SP','Independent challenge and executive oversight before the decision (Critical tier, Playbook §3.10.1).','AIG-GOV-02',ic));
   const ia=condTier(s,'High'); if(ia!==null) dec.splice(2,0,act('SP',s.effTier==='Critical'?'Independent assurance (Critical tier, Playbook §3.10.1, §4.5.9), alongside independent challenge; continuing through operation.':'Independent assurance review (High tier, Playbook §4.5.9, §6.3); at Critical, independent assurance alongside independent challenge (§3.10.1, §4.5.9).','AIG-GOV-02',ia));
   let dnote='';
