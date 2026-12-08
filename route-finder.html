@@ -374,7 +374,7 @@ function buildRoute(s,needScreen,full){
   const stages=[];
   const intake=[];
   if(s.sit==='found') intake.push(act('SO','Disclose it promptly through Intake: describe when it was first used, how, and who has been exposed. Don\'t treat any existing approval as covering this use.','AIG-INV-03'));
-  if(s.sit==='change') intake.push(act('SO','Tell the AI Governance Lead before the changed use proceeds, and supply the change facts. The case re-enters on the same AIR-ID.','AIG-INV-03'));
+  if(s.sit==='change') intake.push(act('SO','Tell the AI Governance Lead before the changed use proceeds, and supply the change facts. The case re-enters on the same AIR-ID and keeps its UC-ID, unless the use can now act and could not before, when it takes a new UC-ID (Playbook §3.10.5).','AIG-INV-03'));
   intake.push(act('SO','Complete Service Owner sections 1 to 7 of the AI Intake Form: tool and version, purpose and public benefit, supplier, data, people affected, outputs, decisions influenced, actions, connected tools, human control and potential harm. Mark unknowns as unknown.','AIG-INV-03'));
   intake.push(act('GL','Complete the screening, register and pathway sections. Issue or confirm the permanent AIR-ID and a UC-ID for this use.','AIG-INV-04'));
   if(s.sit==='found') intake.push(act('GL','Mark the Register entry retrospective. Decide on investigation, re-triage, extra controls or a precautionary pause while the case is assessed; where ownership or purpose cannot yet be established, assign it to the Governance Investigation pathway (Playbook §3.8.3, §3.9.5, §4.7.17). Gates 1 and 3 always apply to AI found already in use.','AIG-INV-04 · AIG-GOV-02'));
