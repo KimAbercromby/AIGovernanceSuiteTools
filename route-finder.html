@@ -330,8 +330,8 @@ function buildRoute(s,needScreen,full){
   if(s.sit==='approved'&&s.match==='yes'){
     return {kind:'ok',k:'Your route',title:'Use it within the approved scope',sub:'No new governance step is needed while your use matches the approval exactly.',pills:[],stages:[
       {t:'Before each use',acts:[
-        act('ALL','Check the AI Register shows Governance Approval Status Approved and Operational Status Active, and that your use matches the approved purpose, conditions and any required training.','AIG-INV-04'),
-        act('ALL','Check the AIR-ID and exact UC-ID, purpose and conditions in the decision record. An Approved/Active system row alone is not enough.','AIG-DEC-03'),
+        act('ALL','Check the Approved Tools view lists your use (UC-ID) as approved, and stay within its purpose and conditions, after any required training. A tool shown as Approved or Active in the AI Register is not, on its own, permission for your use.','AIG-INV-01'),
+        act('SO','Check the AIR-ID and exact UC-ID, purpose and conditions in the decision record. An Approved/Active system row alone is not enough.','AIG-DEC-03'),
         act('ALL','Check outputs and stay accountable for what you use or publish. Don\'t put special-category or highly sensitive data in without data protection approval, or make a final statutory decision without meaningful human review.','AIG-INV-01')],
        hand:['Use matches the approved purpose, data, users and conditions','Required training done']},
       {t:'If anything changes or goes wrong',acts:[
