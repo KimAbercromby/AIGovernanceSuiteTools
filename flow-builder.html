@@ -309,7 +309,7 @@ const EDGES = [
  ["AIG-OPS-03","AIG-DEC-04","event","Decision / event recorded",""],
  ["AIG-OPS-03","AIG-AIMS-08","escalate","AIMS nonconformity tracked by NC ID (§7)",""],
  ["AIG-OPS-03","AIG-INV-03","escalate","Material change → re-enter Intake and triage","Material change"],
- ["AIG-DEC-03","END-RETIRED","decision","Retirement is a delegated decision before closure begins (Gate 8)",""],
+ ["AIG-DEC-03","END-RETIRED","derived","Retirement is a delegated decision before closure begins (Gate 8)",""],
  ["END-RETIRED","AIG-DEC-04","event","Gate 8 (Retirement / closure) logged as a dated Gate Event",""],
  ["END-RETIRED","AIG-OPS-01","feeds","Closure evidence recorded in the Rollout Plan (Playbook Appendix E.7)",""],
  ["END-RETIRED","AIG-INV-04","feeds","Register updated for the retired use; the system is decommissioned only once every linked use is retired; the AIR-ID is kept, never reused",""],
@@ -454,12 +454,12 @@ const ROUTES = [
 // edge from `from`, so the flow builder never shows the same step twice.
 const DECISIONS = [
  {id:"D-FASTTRACK",from:"AIG-INV-02",q:"All ten screening answers No?",who:"AI Governance Lead validates",ref:"AIG-INV-02; Playbook §3.8",
-  desc:"Fast-Track Screening is a routing check for one UC-ID within AI Intake. Only ten No answers with no mandatory trigger, validated by the AI Governance Lead, keep it on the light-touch route. Equality, human rights and data protection screening still applies, and can be done by reference to a current assessment that already covers this kind of use (Playbook §4.6). For a new use of an already approved tool with no new investment, Gates 1 and 3 are N/A: the plan is the intake event, one delegated decision (Gate 6) and review. A tool new to the Council still goes to Gate 1, even if free; Gate 3 only applies where there is new money. It never creates an AIR-ID by itself or authorises use, and a materially changed use returns to full intake.",
+  desc:"Fast-Track Screening is a routing check for one UC-ID within AI Intake. Only ten No answers with no mandatory trigger, validated by the AI Governance Lead, keep it on the light-touch route. Equality, human rights and data protection screening still applies, and can be done by reference to a current assessment that already covers this kind of use (Playbook §4.6). For a new use of an already approved tool with no new investment, Gates 1 and 3 are N/A: the plan is the intake event, one delegated decision (Gate 6) and review. A tool new to the Council, or AI found already in use, still goes to Gate 1, even if free; Gate 3 only applies where there is new money. It never creates an AIR-ID by itself or authorises use, and a materially changed use returns to full intake.",
   branches:[
    {label:"Yes, all ten No",to:"END-LIGHT",why:"Light-touch Register row; delegated decision recorded and Gate Event logged before use",replaces:"AIG-INV-04"},
    {label:"Any Yes or Unsure",to:"AIG-INV-03",why:"Stop Fast Track; full Intake and normal triage",replaces:"AIG-INV-03"}]},
  {id:"D-CANACT",from:"AIG-INV-03",q:"Can it act?",who:"AI Governance Lead",ref:"AIG-INV-03 §8; AIG-AGT-03",
-  desc:"Can the AI take or initiate any action (send, update, invoke tools, transact or instruct another system), rather than only inform a person? If it can, Agentic Triage is mandatory at any risk tier, alongside normal priority and risk triage. The agency tier sets a minimum pathway, Gate 2 (Technical design review) is mandatory and Gate 6 grants the permitted autonomy level (Gate Map AIG-DEC-01, Agentic pathway).",
+  desc:"Can the AI take or initiate any action (send, update, invoke tools, transact or instruct another system), rather than only inform a person? If it can, Agentic Triage is mandatory at any risk tier, alongside normal priority and risk triage. The agency tier sets a minimum pathway, Gates 1 and 3 always apply, Gate 2 (Technical design review) is mandatory and Gate 6 grants the permitted autonomy level (Gate Map AIG-DEC-01, Agentic pathway).",
   branches:[
    {label:"Yes",to:"AIG-AGT-03",why:"Agentic Triage is mandatory; open the Agent Record (ASBOM): core record for every agent, full ASBOM at T3 and above",replaces:"AIG-AGT-03"},
    {label:"Yes",to:"AIG-ASS-01",why:"and priority triage as normal"},
@@ -468,7 +468,7 @@ const DECISIONS = [
   desc:"The effective tier is the higher of the risk tier (never below a §4.4.6 trigger floor, or Medium where a confirmed impact is Severe, Impact 5) and, for an action-capable use, the agency-tier minimum pathway (T2 Medium, T3–T4 High, T5 Critical; T4 Critical where actions run without evidenced per-action human review). It decides the depth of assurance and where the decision is made (Playbook §3.10.1). Low is decided by the officer or forum with confirmed delegation (Service Owner/Service Manager only if delegated); Medium and above are decided by the competent delegated forum/officer under confirmed delegation through the Gate Map. At Medium the AI Governance Working Group performs the detailed review and the AI Assurance Board reviews and provides an assurance opinion/recommendation; the Board does not decide.",
   branches:[
    {label:"Yes (Medium, High, Critical)",to:"AIG-DEC-01",why:"Route the gate to the right forum and prepare the Decision-Ready Paper",replaces:"AIG-DEC-01"},
-   {label:"Low, and it can act",to:"AIG-DEC-01",why:"Gate 2 (Technical design review) is mandatory for every action-capable use (any agency tier, including T0): route through the Gate Map"},
+   {label:"Low, and it can act",to:"AIG-DEC-01",why:"Gates 1, 2, 3 and 6 apply to every action-capable use (any agency tier, including T0), whatever the risk tier: route through the Gate Map (AIG-DEC-01)"},
    {label:"Low, cannot act, Gate 1 applies",to:"AIG-DEC-01",why:"A system new to the Council (even if free), a use needing new investment, a system whose approval is not current, or AI found already in use still goes to Gate 1: route through the Gate Map (AIG-DEC-01 Gate 1 and 3 rule)"},
    {label:"No (Low, cannot act, no Gate 1)",to:"AIG-DEC-03",why:"A new use of an approved system with no new investment: the officer or forum with confirmed delegation (Service Owner/Service Manager only if delegated) decides; record it"}]},
  {id:"D-APPROVED",from:"AIG-DEC-04",q:"Approved?",who:"Officer or forum with confirmed delegation",ref:"AIG-DEC-03; AIG-DEC-04",
@@ -491,7 +491,7 @@ const DECISIONS = [
   desc:"After an incident the delegated authority decides, in AIG-DEC-03, whether the use resumes, re-enters Intake because something material changed, or is withdrawn.",
   branches:[
    {label:"Resume",to:"AIG-OPS-02",why:"Back to monitoring, with any new conditions"},
-   {label:"Material change",to:"AIG-INV-03",why:"Re-enter Intake and triage on the same AIR-ID",replaces:"AIG-INV-03"},
+   {label:"Material change",to:"AIG-INV-03",why:"Re-enter Intake and triage. Most changes stay on the same UC-ID; a use that can now act takes a new UC-ID; a move to a different system takes a new AIR-ID and UC-ID, and the old UC-ID is retired at Gate 8 (Playbook §3.10.5)",replaces:"AIG-INV-03"},
    {label:"Withdraw",to:"END-RETIRED",why:"Retire the use and close it down, with closure evidence in AIG-OPS-01"}]},
 ];
 const ENDS = [
@@ -518,13 +518,13 @@ const nodes={};NODES.forEach(n=>nodes[n[0]]={id:n[0],title:n[1],g:n[2],cls:n[3],
 // start pseudo-nodes
 nodes["START-NEW"]={id:"START-NEW",title:"A new AI use is proposed",g:"START",owner:"Any member of staff",stage:"Idea",ref:"Playbook §3.8, §5.4",cls:"Start",desc:"Someone wants to buy, build, commission or switch on an AI capability. Begin with the Staff Guide."};
 nodes["START-FOUND"]={id:"START-FOUND",title:"AI discovered already in use",g:"START",owner:"Whoever discovers it",stage:"Retrospective intake",ref:"Playbook §3.8, §2.4",cls:"Start",desc:"AI is found in use without registration (shadow AI). Disclose it through full Intake; it is never presumed Fast Track, and disclosure is not a conduct matter."};
-nodes["START-AGENT"]={id:"START-AGENT",title:"A new AI use that can act (agentic)",g:"START",owner:"Service Owner",stage:"Idea",ref:"Playbook §3.9, §4.4.6; Appendix F (F.2, F.7.4); AIG-DEC-01 Agentic pathway",cls:"Start",desc:"Normal governance route + agentic overlay. The AI can take or initiate actions, so it follows the normal spine (Intake, priority and risk triage, Checklist, Gate Map, Decision-Ready Paper, Decision Record, Gate Log, Rollout Plan, monitoring) with Agentic Triage, the Agent Record (ASBOM) and the Security Review added alongside. The agency tier sets a minimum pathway (T2 Medium, T3–T4 High, T5 Critical) and the higher of that and the risk tier governs. Gate 2 (Technical design review) is mandatory and evidences the agentic control checkpoints; Gate 6 (go-live) grants the permitted autonomy level per UC-ID, recorded in AIG-DEC-03 and AIG-AGT-04. Proposed — for Council confirmation."};
-nodes["START-CHANGE"]={id:"START-CHANGE",title:"A live system changes materially",g:"START",owner:"Service Owner",stage:"Re-entry",ref:"Playbook §3.10.5",cls:"Start",desc:"A change to purpose, model, data, supplier, tools, permissions or affected people. The case re-enters full Intake and triage on its existing AIR-ID."};
+nodes["START-AGENT"]={id:"START-AGENT",title:"A new AI use that can act (agentic)",g:"START",owner:"Service Owner",stage:"Idea",ref:"Playbook §3.9, §4.4.6; Appendix F (F.2, F.7.4); AIG-DEC-01 Agentic pathway",cls:"Start",desc:"Normal governance route + agentic overlay. The AI can take or initiate actions, so it follows the normal spine (Intake, priority and risk triage, Checklist, Gate Map, Decision-Ready Paper, Decision Record, Gate Log, Rollout Plan, monitoring) with Agentic Triage, the Agent Record (ASBOM) and the Security Review added alongside. The agency tier sets a minimum pathway (T2 Medium, T3–T4 High, T5 Critical) and the higher of that and the risk tier governs. Gates 1 and 3 always apply; Gate 2 (Technical design review) is mandatory and evidences the agentic control checkpoints; Gate 6 (go-live) grants the permitted autonomy level per UC-ID, recorded in AIG-DEC-03 and AIG-AGT-04. Proposed — for Council confirmation."};
+nodes["START-CHANGE"]={id:"START-CHANGE",title:"A live system changes materially",g:"START",owner:"Service Owner",stage:"Re-entry",ref:"Playbook §3.10.5",cls:"Start",desc:"A change to purpose, model, data, supplier, tools, permissions or affected people. The case re-enters full Intake and triage. It re-enters on the same AIR-ID and keeps its UC-ID, unless the use can now act and could not before (new UC-ID), or it moves to a different system, for example a replacement supplier product (new AIR-ID and new UC-ID; the old UC-ID is retired at Gate 8) (Playbook §3.10.5)."};
 const EXTRA=[
  ["START-NEW","AIG-INV-01","route","Check whether it needs registering",""],
  ["START-FOUND","AIG-INV-03","route","Disclose it through full Intake",""],
  ["START-AGENT","AIG-INV-03","route","Full Intake: \"can it act?\" = Yes (Fast Track never bypasses Agentic Triage)",""],
- ["START-CHANGE","AIG-INV-03","route","Re-enter Intake on the same AIR-ID",""],
+ ["START-CHANGE","AIG-INV-03","route","Re-enter Intake (UC-ID and AIR-ID rules: Playbook §3.10.5)",""],
  ["AIG-INV-04","AIG-ASS-01","route","AIR-ID issued: complete priority triage",""],
  ["AIG-ASS-03","AIG-DEC-01","route","Required assessments done: route to the right gate",""],
 ];
@@ -592,9 +592,11 @@ FINDINGS.range.forEach(r=>addI(r[0],"med",`Old-sequence range “${r[1]}”.`));
 
 // ---- tree state
 let uid=0,root=null,sel=null,zoom=1;
-function mk(id,parent,edge){const n={k:++uid,id,parent,edge,expanded:false,kids:null};
+// a record opened from an end point closes the path, so it is not expanded further
+const leaf=n=>n.loop||n.after;
+function mk(id,parent,edge){const n={k:++uid,id,parent,edge,expanded:false,kids:null,after:!!(parent&&parent.id.startsWith("END-"))};
   let a=parent;n.loop=false;while(a){if(a.id===id){n.loop=true;break}a=a.parent}return n}
-function kidsOf(n){if(n.loop)return[];if(!n.kids)n.kids=outs(n.id).map(e=>mk(e.to,n,e));return n.kids}
+function kidsOf(n){if(leaf(n))return[];if(!n.kids)n.kids=outs(n.id).map(e=>mk(e.to,n,e));return n.kids}
 function setRoot(id){uid=0;root=mk(id,null,null);root.expanded=true;kidsOf(root);sel=root;render(true)}
 
 // ---- layout
@@ -619,7 +621,7 @@ function render(scrollToSel){
   const newKeys=new Set();
   vis.forEach(n=>{
     const x=PAD+n.d*CW,y=PAD+n.y;n.x=x;n.py=y;newKeys.add(n.k);
-    const info=nodes[n.id];const ks=n.loop?[]:outs(n.id);
+    const info=nodes[n.id];const ks=leaf(n)?[]:outs(n.id);
     const el=document.createElement("div");
     el.className="nd"+(n===sel?" sel":"")+(n.loop?" loop":"")+(info.g==="START"?" start":"")+(info.g==="DECIDE"?" decide":"")+(info.g==="END"?" end":"")+(prevKeys.has(n.k)?"":" new")+(role?(relOf(n.id,role)?" mine":" faded"):"");
     el.style.left=x+"px";el.style.top=y+"px";el.setAttribute("role","group");
@@ -649,7 +651,7 @@ function overlayHTML(){const r=ROUTES.find(x=>x.id==="agentic");return `<div cla
 // ---- properties panel
 const props=document.getElementById("props");
 function showProps(n){
-  const info=nodes[n.id];const ks=n.loop?[]:outs(n.id);
+  const info=nodes[n.id];const ks=leaf(n)?[]:outs(n.id);
   const rel=all.filter(e=>!TYPES[e.type]&&(e.from===n.id||e.to===n.id)).map(e=>e.from===n.id?e.to:e.from);
   const inc=all.filter(e=>TYPES[e.type]&&e.to===n.id&&(!n.parent||e.from!==n.parent.id)).map(e=>e.from);
   props.innerHTML=`<div class="eyebrow" style="color:var(--g-${info.g})">${info.g==="START"?(n.id==="START-AGENT"?"Start point · Normal governance route + agentic overlay":"Start point"):info.g==="DECIDE"?"Decision point":info.g==="END"?"End point":esc(n.id)+" · "+GROUPS[info.g]}</div>
@@ -658,11 +660,11 @@ function showProps(n){
   ${roleRows(n.id,info)}
   ${DOCS[n.id]?`<div class="docbox"><a class="btn primary docbtn" href="${DOCS[n.id].file}" target="_blank" rel="noopener">${DOCS[n.id].kind==="workbook"?"View workbook":"Open document"}<span class="docmeta">PDF · ${DOCS[n.id].pages} page${DOCS[n.id].pages>1?"s":""}</span></a>${DOCS[n.id].src?` <a class="btn docbtn" href="${DOCS[n.id].src}" download>Download original<span class="docmeta">${DOCS[n.id].ext} · ${DOCS[n.id].size}</span></a>`:""}${DOCS[n.id].kind==="workbook"?`<p class="note">The PDF is a print view of the real workbook. The Excel file carries the live formulas, dropdowns and validations.</p>`:""}</div>`:""}
   ${n.loop?`<p class="note">This step already appears earlier on this path, so it isn't opened again here. Select it higher up to continue.</p>`:""}
-  <div class="sec"><h3>What to do next${ks.length?` (${ks.length})`:""}</h3>${ks.length?`<div class="next">${ks.map((e,i)=>`<div class="nx"><span class="bar" style="background:var(--e-${e.type})"></span><div class="tx"><b>${esc(short(e.to))}</b> ${esc(nodes[e.to].title)}${e.cond?`<span class="c">${esc(e.cond)}</span>`:""}<span class="l">${e.pill?`If “${esc(e.pill)}”`:TYPES[e.type]}: ${esc(e.label)}</span></div><button class="btn" data-i="${i}">Go</button></div>`).join("")}</div>`:`<p class="note">${n.loop?"":"This is an end point on this path."}</p>`}</div>
+  <div class="sec"><h3>What to do next${ks.length?` (${ks.length})`:""}</h3>${ks.length?`<div class="next">${ks.map((e,i)=>`<div class="nx"><span class="bar" style="background:var(--e-${e.type})"></span><div class="tx"><b>${esc(short(e.to))}</b> ${esc(nodes[e.to].title)}${e.cond?`<span class="c">${esc(e.cond)}</span>`:""}<span class="l">${e.pill?`If “${esc(e.pill)}”`:TYPES[e.type]}: ${esc(e.label)}</span></div><button class="btn" data-i="${i}">Go</button></div>`).join("")}</div>`:`<p class="note">${n.loop?"":n.after?"This record closes the path. Start from it to see its usual next steps.":"This is an end point on this path."}</p>`}</div>
   ${inc.length?`<div class="sec"><h3>Also reached from</h3><div class="rel">${[...new Set(inc)].map(id=>`<button data-root="${id}" title="${esc(nodes[id].title)}">${esc(id.startsWith("D-")?"◆ "+nodes[id].title:short(id))}</button>`).join("")}</div></div>`:""}
-  ${rel.length?`<div class="sec"><h3>Reference links</h3><div class="rel">${[...new Set(rel)].map(id=>`<button data-root="${id}" title="${esc(nodes[id].title)}">${esc(short(id))}</button>`).join("")}</div><p class="note" style="margin-top:6px">Design principles, derived views and mappings. Select one to start a flow from it.</p></div>`:""}
+  ${rel.length?`<div class="sec"><h3>Reference links</h3><div class="rel">${[...new Set(rel)].map(id=>`<button data-root="${id}" title="${esc(nodes[id].title)}">${esc(id.startsWith("END-")?"■ "+nodes[id].title:short(id))}</button>`).join("")}</div><p class="note" style="margin-top:6px">Design principles, derived views and mappings. Select one to start a flow from it.</p></div>`:""}
   <div class="legend">${Object.entries(TYPES).map(([k,v])=>`<span><svg width="18" height="6"><line x1="0" y1="3" x2="18" y2="3" stroke-width="2" style="stroke:var(--e-${k})" ${k==="trigger"?'stroke-dasharray="4 3"':""}/></svg>${v}</span>`).join("")}</div>`;
-  props.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const k=kidsOf(n)[+b.dataset.i];n.expanded=true;sel=k;if(!k.loop&&outs(k.id).length)k.expanded=true;render();showProps(k)});
+  props.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const k=kidsOf(n)[+b.dataset.i];n.expanded=true;sel=k;if(!leaf(k)&&outs(k.id).length)k.expanded=true;render();showProps(k)});
   props.querySelectorAll("[data-root]").forEach(b=>b.onclick=()=>{startSel.value=b.dataset.root;setRoot(b.dataset.root);showProps(root)});
 }
 
@@ -692,7 +694,7 @@ document.getElementById("find").addEventListener("change",ev=>{const m=findNode(
   if(m&&m!=="ambiguous"){msg.textContent="";startSel.value=m[0];setRoot(m[0]);showProps(root);ev.target.value=""}
   else if(m==="ambiguous"){msg.textContent="Several artefacts share that number; type the full ID, for example INV-01."}
   else if(ev.target.value.trim()){msg.textContent="No artefact matches “"+ev.target.value.trim()+"”."}});
-function expandN(n,depth){if(depth<=0||n.loop)return;if(outs(n.id).length){n.expanded=true;kidsOf(n).forEach(k=>expandN(k,depth-1))}}
+function expandN(n,depth){if(depth<=0||leaf(n))return;if(outs(n.id).length){n.expanded=true;kidsOf(n).forEach(k=>expandN(k,depth-1))}}
 document.getElementById("expandAll").onclick=()=>{const t=sel||root;expandN(t,2);render();showProps(t)};
 document.getElementById("collapse").onclick=()=>{const t=sel||root;(function c(n){n.expanded=false;(n.kids||[]).forEach(c)})(t);if(t===root)root.expanded=true;render();showProps(t)};
 function setZoom(z){zoom=Math.max(.5,Math.min(1.4,z));document.getElementById("zreset").textContent=Math.round(zoom*100)+"%";render()}
