@@ -566,12 +566,12 @@ const ROUTES = [
 // edge from `from`, so the flow builder never shows the same step twice.
 const DECISIONS = [
  {id:"D-FASTTRACK",from:"AIG-INV-02",q:"All ten screening answers No?",who:"AI Governance Lead validates",ref:"AIG-INV-02; Playbook §3.8",
-  desc:"Fast-Track Screening is a routing check for one UC-ID within AI Intake. Only ten No answers with no mandatory trigger, validated by the AI Governance Lead, keep it on the light-touch route. Equality, human rights and data protection screening still applies, and can be done by reference to a current assessment that already covers this kind of use (Playbook §4.6). For a new use of an already approved tool with no new investment, Gates 1 and 3 are N/A: the plan is the intake event, one delegated decision (Gate 6) and review. A tool new to the Council still goes to Gate 1, even if free; Gate 3 only applies where there is new money. It never creates an AIR-ID by itself or authorises use, and a materially changed use returns to full intake.",
+  desc:"Fast-Track Screening is a routing check for one UC-ID within AI Intake. Only ten No answers with no mandatory trigger, validated by the AI Governance Lead, keep it on the light-touch route. Equality, human rights and data protection screening still applies, and can be done by reference to a current assessment that already covers this kind of use (Playbook §4.6). For a new use of an already approved tool with no new investment, Gates 1 and 3 are N/A: the plan is the intake event, one delegated decision (Gate 6) and review. A tool new to the Council, or AI found already in use, still goes to Gate 1, even if free; Gate 3 only applies where there is new money. It never creates an AIR-ID by itself or authorises use, and a materially changed use returns to full intake.",
   branches:[
    {label:"Yes, all ten No",to:"END-LIGHT",why:"Light-touch Register row; delegated decision recorded and Gate Event logged before use",replaces:"AIG-INV-04"},
    {label:"Any Yes or Unsure",to:"AIG-INV-03",why:"Stop Fast Track; full Intake and normal triage",replaces:"AIG-INV-03"}]},
  {id:"D-CANACT",from:"AIG-INV-03",q:"Can it act?",who:"AI Governance Lead",ref:"AIG-INV-03 §8; AIG-AGT-03",
-  desc:"Can the AI take or initiate any action (send, update, invoke tools, transact or instruct another system), rather than only inform a person? If it can, Agentic Triage is mandatory at any risk tier, alongside normal priority and risk triage. The agency tier sets a minimum pathway, Gate 2 (Technical design review) is mandatory and Gate 6 grants the permitted autonomy level (Gate Map AIG-DEC-01, Agentic pathway).",
+  desc:"Can the AI take or initiate any action (send, update, invoke tools, transact or instruct another system), rather than only inform a person? If it can, Agentic Triage is mandatory at any risk tier, alongside normal priority and risk triage. The agency tier sets a minimum pathway, Gates 1 and 3 always apply, Gate 2 (Technical design review) is mandatory and Gate 6 grants the permitted autonomy level (Gate Map AIG-DEC-01, Agentic pathway).",
   branches:[
    {label:"Yes",to:"AIG-AGT-03",why:"Agentic Triage is mandatory; open the Agent Record (ASBOM): core record for every agent, full ASBOM at T3 and above",replaces:"AIG-AGT-03"},
    {label:"Yes",to:"AIG-ASS-01",why:"and priority triage as normal"},
@@ -580,7 +580,7 @@ const DECISIONS = [
   desc:"The effective tier is the higher of the risk tier (never below a §4.4.6 trigger floor, or Medium where a confirmed impact is Severe, Impact 5) and, for an action-capable use, the agency-tier minimum pathway (T2 Medium, T3–T4 High, T5 Critical; T4 Critical where actions run without evidenced per-action human review). It decides the depth of assurance and where the decision is made (Playbook §3.10.1). Low is decided by the officer or forum with confirmed delegation (Service Owner/Service Manager only if delegated); Medium and above are decided by the competent delegated forum/officer under confirmed delegation through the Gate Map. At Medium the AI Governance Working Group performs the detailed review and the AI Assurance Board reviews and provides an assurance opinion/recommendation; the Board does not decide.",
   branches:[
    {label:"Yes (Medium, High, Critical)",to:"AIG-DEC-01",why:"Route the gate to the right forum and prepare the Decision-Ready Paper",replaces:"AIG-DEC-01"},
-   {label:"Low, and it can act",to:"AIG-DEC-01",why:"Gate 2 (Technical design review) is mandatory for every action-capable use (any agency tier, including T0): route through the Gate Map"},
+   {label:"Low, and it can act",to:"AIG-DEC-01",why:"Gates 1, 2, 3 and 6 apply to every action-capable use (any agency tier, including T0), whatever the risk tier: route through the Gate Map (AIG-DEC-01)"},
    {label:"Low, cannot act, Gate 1 applies",to:"AIG-DEC-01",why:"A system new to the Council (even if free), a use needing new investment, a system whose approval is not current, or AI found already in use still goes to Gate 1: route through the Gate Map (AIG-DEC-01 Gate 1 and 3 rule)"},
    {label:"No (Low, cannot act, no Gate 1)",to:"AIG-DEC-03",why:"A new use of an approved system with no new investment: the officer or forum with confirmed delegation (Service Owner/Service Manager only if delegated) decides; record it"}]},
  {id:"D-APPROVED",from:"AIG-DEC-04",q:"Approved?",who:"Officer or forum with confirmed delegation",ref:"AIG-DEC-03; AIG-DEC-04",
@@ -603,7 +603,7 @@ const DECISIONS = [
   desc:"After an incident the delegated authority decides, in AIG-DEC-03, whether the use resumes, re-enters Intake because something material changed, or is withdrawn.",
   branches:[
    {label:"Resume",to:"AIG-OPS-02",why:"Back to monitoring, with any new conditions"},
-   {label:"Material change",to:"AIG-INV-03",why:"Re-enter Intake and triage on the same AIR-ID",replaces:"AIG-INV-03"},
+   {label:"Material change",to:"AIG-INV-03",why:"Re-enter Intake and triage. Most changes stay on the same UC-ID; a use that can now act takes a new UC-ID; a move to a different system takes a new AIR-ID and UC-ID, and the old UC-ID is retired at Gate 8 (Playbook §3.10.5)",replaces:"AIG-INV-03"},
    {label:"Withdraw",to:"END-RETIRED",why:"Retire the use and close it down, with closure evidence in AIG-OPS-01"}]},
 ];
 const ENDS = [
