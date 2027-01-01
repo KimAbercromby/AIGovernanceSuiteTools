@@ -344,7 +344,7 @@ function buildRoute(s,needScreen,full){
 
   // Light-touch route (D5): only a new use with all ten No and no mandatory trigger; a changed use returns to full intake
   if(s.allNo&&s.sit!=='found'&&s.sit!=='change'&&!s.trig.length){
-    return {kind:'light',k:'Provisional route',title:'Light-touch: Fast-Track Screening',sub:'All ten answers are No, so this use is provisionally eligible for the light-touch route. Only the AI Governance Lead can confirm it. If triage still puts the governing tier above Low, the higher tier stands and the answers are checked (Playbook §3.8.1).',pills:[['Light-touch · Low · Priority 4 or 5','gold']],stages:[
+    return {kind:'light',k:'Provisional route',title:'Light-touch: Fast-Track Screening',sub:'All ten answers are No, so this use is provisionally eligible for the Light-touch route. Only the AI Governance Lead can confirm it. If triage still puts the governing tier above Low, the higher tier stands and the answers are checked (Playbook §3.8.1).',pills:[['Light-touch · Low · Priority 4 or 5','gold']],stages:[
       {t:'Screen and register',acts:[
         act('SO','Submit Fast-Track Screening with all ten answers and the facts about the tool.','AIG-INV-02'),
         act('GL','Validate that every answer is No, the intake facts are complete and no mandatory trigger applies. The screen is a step within AI Intake: it never creates an AIR-ID or authorises use by itself. After validation, create the light AI Register row: AIR-ID, UC-ID link, name, owner, purpose, lifecycle, Light-touch / Low / Priority 4 or 5 and the next review date.','AIG-INV-04'),
@@ -461,9 +461,9 @@ function buildRoute(s,needScreen,full){
   op.push(act('SO','Tell the AI Governance Lead before any change to model, supplier, data, tool, authority or purpose proceeds; it re-enters triage.','AIG-INV-03'));
   stages.push({t:'Operate and monitor',acts:op,hand:[]});
 
-  let title='Full intake and triage', sub=s.anyYes?'At least one answer was Yes or Unsure, so this use needs full intake and triage.':'A mandatory escalation trigger applies, so this use cannot take the light-touch route and needs full intake and triage.';
+  let title='Full intake and triage', sub=s.anyYes?'At least one answer was Yes or Unsure, so this use needs full intake and triage.':'A mandatory escalation trigger applies, so this use cannot take the Light-touch route and needs full intake and triage.';
   if(s.sit==='found'){title='Retrospective intake';sub='AI already in use always goes through full Intake, never Fast Track.';}
-  if(s.sit==='change'){title='Full intake and triage for the changed use';sub='A change to a use already in governance is a material change: it returns to full intake and triage, never the light-touch route. Stage 1 shows when it keeps its AIR-ID and UC-ID and when it takes new ones (Playbook §3.10.5).';}
+  if(s.sit==='change'){title='Full intake and triage for the changed use';sub='A change to a use already in governance is a material change: it returns to full intake and triage, never the Light-touch route. Stage 1 shows when it keeps its AIR-ID and UC-ID and when it takes new ones (Playbook §3.10.5).';}
   if(s.canAct||s.mayAct) {title+=' with Agentic Triage'; sub+=' It can (or may) act, so Agentic Triage is mandatory and Gate 2 (Technical design review) and Gate 6 (go-live) apply.';
     if(!s.agency) sub+=' Minimum pathway depends on the agency tier; Gate 2 is mandatory regardless.';
     else if(s.agencyRaised) sub+=` Agency tier ${s.agency} sets a minimum pathway of ${s.agencyMin}, which governs.`;}
