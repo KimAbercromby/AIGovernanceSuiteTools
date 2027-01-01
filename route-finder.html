@@ -201,7 +201,7 @@ button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 (function(){
 const FT=[
  ["Action","Can it take or initiate any action, rather than only produce information for a person to act on (for example sending communications, updating records, invoking tools/APIs, creating transactions or instructing another system)?"],
- ["Data","Does it process special-category or criminal offence data or confidential/restricted data, create profiles or inferences about identifiable people, or give access to personal data the user could not already open? (Ordinary personal data the user already handles in their own work, such as names in their own emails or meeting notes, is No.)"],
+ ["Data","Does it process special category or criminal offence data or confidential/restricted data, create profiles or inferences about identifiable people, or give access to personal data the user could not already open? (Ordinary personal data the user already handles in their own work, such as names in their own emails or meeting notes, is No.)"],
  ["Individual decisions","Could its output influence or support a decision about a resident, employee or other individual, even where a human makes the final decision?"],
  ["Public service impact","Could it affect access to services, benefits, housing, care, safeguarding, enforcement, eligibility or another statutory function?"],
  ["External interaction","Does it interact directly with residents or the public, or publish content externally? (Staff using it themselves for their own work is No.)"],
@@ -332,7 +332,7 @@ function buildRoute(s,needScreen,full){
       {t:'Before each use',acts:[
         act('ALL','Check the Approved Tools view lists your use (UC-ID) as approved, and stay within its purpose and conditions, after any required training. A tool shown as Approved or Active in the AI Register is not, on its own, permission for your use.','AIG-INV-01'),
         act('SO','Check the AIR-ID and exact UC-ID, purpose and conditions in the decision record. An Approved/Active system row alone is not enough.','AIG-DEC-03'),
-        act('ALL','Check outputs and stay accountable for what you use or publish. Don\'t put special-category or highly sensitive data in without data protection approval, or make a final statutory decision without meaningful human review.','AIG-INV-01')],
+        act('ALL','Check outputs and stay accountable for what you use or publish. Don\'t put special category or highly sensitive data in without data protection approval, or make a final statutory decision without meaningful human review.','AIG-INV-01')],
        hand:['Use matches the approved purpose, data, users and conditions','Required training done']},
       {t:'If anything changes or goes wrong',acts:[
         act('ALL','If the use is new, changed or not clearly approved, pause that use and contact the AI Governance Lead.','AIG-INV-01'),
@@ -448,7 +448,7 @@ function buildRoute(s,needScreen,full){
   }
 
   const op=[act('SO','Monitor the assigned measures: performance, errors, fairness, complaints, human overrides, supplier performance and condition breaches.','AIG-OPS-02'),
-    act('SO','Harm, suspected breach, unsafe output or unexpected action: contain or pause the use, protect residents and report it to the AI Governance Lead the same working day using Part A of the Incident Report, linked to the AIR-ID. Refer a suspected personal-data breach to the DPO immediately.','AIG-OPS-03')];
+    act('SO','Harm, suspected breach, unsafe output or unexpected action: contain or pause the use, protect residents and report it to the AI Governance Lead the same working day using Part A of the Incident Report, linked to the AIR-ID. Refer a suspected personal data breach to the DPO immediately.','AIG-OPS-03')];
   {const M={Low:['routine operational monitoring by the Service Owner','performance review annual','formal review annual','minimum sample 10 per review (census if 10 or fewer)'],
     Medium:['operational monitoring monthly','performance review quarterly','formal review annual (AI Governance Working Group)','minimum sample 20 per review (census if 20 or fewer)'],
     High:['operational monitoring continuous (logged at least monthly)','performance review monthly','formal review quarterly, reported to the AI Assurance Board','minimum sample the greater of 30 or 5% of the window’s population (census if at or below the minimum)'],
